@@ -7,42 +7,48 @@
 - **就業状況ページ**: 勤怠データを自動収集・保存（当月のみ）
 - **打刻ページ**: 未入力3日以上で警告バナーを表示
 
-## セットアップ
+---
+
+## 利用者向け（環境構築不要）
+
+ビルド済みのため、**Node.jsのインストールは不要**です。
+
+### インストール手順
+
+1. このリポジトリをダウンロード（または `git clone`）
+
+   ```bash
+   git clone https://github.com/t-kudo-ppt/kintai-tool.git
+   ```
+
+2. Chrome拡張機能として読み込み
+   - `chrome://extensions/` を開く
+   - 右上の「デベロッパーモード」をONにする
+   - 「パッケージ化されていない拡張機能を読み込む」をクリック
+   - ダウンロードした `kintai-tool` フォルダを選択
+
+3. 完了！miterasにアクセスすると自動で動作します
+
+---
+
+## 開発者向け
+
+ソースコードを修正する場合は、以下の手順でビルド環境を構築してください。
 
 ### 前提条件
 
 - **Node.js**: v18.0.0 以上
 - **npm**: v9.0.0 以上
-- **Chrome**: Manifest V3対応（Chrome 88以上）
 
-### インストール手順
+### セットアップ
 
-1. リポジトリをクローン
+```bash
+git clone https://github.com/t-kudo-ppt/kintai-tool.git
+cd kintai-tool
+npm install
+```
 
-   ```bash
-   git clone https://github.com/t-kudo-ppt/kintai-tool.git
-   cd kintai-tool
-   ```
-
-2. 依存関係をインストール
-
-   ```bash
-   npm install
-   ```
-
-3. ビルド
-
-   ```bash
-   npm run build
-   ```
-
-4. Chrome拡張機能として読み込み
-   - `chrome://extensions/` を開く
-   - 右上の「デベロッパーモード」をONにする
-   - 「パッケージ化されていない拡張機能を読み込む」をクリック
-   - このプロジェクトのフォルダを選択
-
-## 開発
+### ビルド
 
 ```bash
 # ビルド（1回のみ）
@@ -55,14 +61,16 @@ npm run watch
 npm run clean
 ```
 
+---
+
 ## ファイル構成
 
 ```
-miteras-tool/
+kintai-tool/
 ├── manifest.json           # 拡張機能設定
 ├── package.json            # npm設定
 ├── tsconfig.json           # TypeScript設定
-├── src/
+├── src/                    # ソースコード
 │   ├── content/
 │   │   ├── collector.ts    # 就業状況ページ用（データ収集）
 │   │   └── notifier.ts     # 打刻ページ用（通知表示）
@@ -72,8 +80,8 @@ miteras-tool/
 │   ├── styles/
 │   │   └── notification.css
 │   └── types.ts            # 型定義
+├── dist/                   # ビルド済みファイル（配布用）
 ├── icons/                  # 拡張機能アイコン
-├── dist/                   # ビルド出力（.gitignore対象）
 └── docs/
     └── design.md           # 設計書
 ```
