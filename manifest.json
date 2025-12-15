@@ -1,0 +1,30 @@
+{
+  "name": "Kintai未入力通知",
+  "version": "1.0.0",
+  "description": "勤怠が3日以上未入力の場合に通知を表示するChrome拡張機能",
+  "manifest_version": 3,
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://kintai.miteras.jp/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://kintai.miteras.jp/PXT_PTCS/work-condition*"],
+      "js": ["dist/collector.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://kintai.miteras.jp/PXT_PTCS/cico*"],
+      "js": ["dist/notifier.js"],
+      "css": ["dist/notification.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
