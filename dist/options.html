@@ -16,6 +16,7 @@
             <label><input type="checkbox" name="removeProjects"> ② 不要なプロジェクトを選択肢から除外</label>
             <label><input type="checkbox" name="highlight"> ③ 勤務時間とプロジェクト時間の不一致行・出社ありの日を色付け</label>
             <label><input type="checkbox" name="remarksAutocomplete"> ④ 備考のオートコンプリート</label>
+            <label class="sub"><input type="checkbox" name="remarksLearning"> 保存した備考を中カテゴリごとに学習して候補に追加</label>
             <label><input type="checkbox" name="reloadClockTimes"> ⑤「出退勤時間再取得」ボタン</label>
             <label><input type="checkbox" name="adjustWorktime"> ⑥「時間調整」ボタン</label>
         </fieldset>
@@ -55,7 +56,7 @@
         <fieldset>
             <legend>④ 備考のオートコンプリート候補</legend>
             <label class="field">
-                候補（1 行に 1 つ）
+                固定の候補（1 行に 1 つ・常に先頭に表示）
                 <textarea name="suggestions" rows="8"></textarea>
             </label>
         </fieldset>
@@ -66,6 +67,39 @@
             <span id="status" role="status"></span>
         </div>
     </form>
+
+    <section class="panel" aria-labelledby="learned-title">
+        <h2 id="learned-title">④ 学習した備考</h2>
+        <p class="note">
+            「一時保存」「保存して閉じる」「承認申請」を押したときの備考を、中カテゴリごとに記録します。
+            <strong>2 日以上</strong>使った備考が、同じ中カテゴリのタスク行で固定の候補の後ろに表示されます
+            （カテゴリごとに最大 5 件。30 日使わなかった備考は自動で消えます）。
+            ここでの操作はすぐに反映されます（「保存」ボタンは不要です）。
+        </p>
+        <div id="learned-list"></div>
+        <div id="ignored-wrap" hidden>
+            <h3>候補から外した備考</h3>
+            <p class="note">ここにある備考は学習も表示もしません。</p>
+            <div id="ignored-list"></div>
+        </div>
+        <div class="actions">
+            <button type="button" id="clear-history">学習データをすべて削除</button>
+        </div>
+    </section>
+
+    <section class="panel" aria-labelledby="share-title">
+        <h2 id="share-title">設定のエクスポート・インポート</h2>
+        <p class="note">
+            保存済みの設定（機能の ON/OFF・ダイアログ幅・除外プロジェクト・色・固定の備考候補）を JSON ファイルで書き出し・読み込みします。
+            学習した備考は個人のデータのため含みません。インポートすると現在の設定は上書きされます。
+        </p>
+        <div class="actions">
+            <button type="button" id="export">エクスポート</button>
+            <button type="button" id="import">インポート</button>
+            <input type="file" id="import-file" accept=".json,application/json" hidden>
+            <span id="share-status" role="status"></span>
+        </div>
+    </section>
 </main>
 <script src="options.js"></script>
 </body>

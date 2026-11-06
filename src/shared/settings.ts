@@ -13,6 +13,8 @@ export interface FeatureFlags {
     highlight: boolean;
     /** ④ 備考のオートコンプリート */
     remarksAutocomplete: boolean;
+    /** ④ 保存した備考を中カテゴリごとに学習して候補に追加 */
+    remarksLearning: boolean;
     /** ⑤ 「出退勤時間再取得」ボタン */
     reloadClockTimes: boolean;
     /** ⑥ 「時間調整」ボタン */
@@ -41,6 +43,7 @@ export const DEFAULT_SETTINGS: Settings = {
         removeProjects: true,
         highlight: true,
         remarksAutocomplete: true,
+        remarksLearning: true,
         reloadClockTimes: true,
         adjustWorktime: true,
     },
@@ -108,6 +111,50 @@ export const normalizeSettings = (raw: unknown): Settings => {
 };
 
 export const isValidWidth = (value: string): boolean => WIDTH_PATTERN.test(value);
+
+// ---- エクスポート・インポート ----
+
+export const EXPORT_FORMAT = 'miteras-tool-settings';
+export const EXPORT_VERSION = 1;
+
+export interface SettingsExport {
+    format: typeof EXPORT_FORMAT;
+    version: number;
+    exportedAt: string;
+    settings: Settings;
+}
+
+export const createSettingsExport = (settings: Settings, exportedAt: string): SettingsExport => ({
+    format: EXPORT_FORMAT,
+    version: EXPORT_VERSION,
+    exportedAt,
+    settings: normalizeSettings(settings),
+});
+
+const SETTING_KEYS = Object.keys(DEFAULT_SETTINGS);
+
+/**
+ * インポートした JSON テキストを設定に変換する
+ * エクスポート形式（{ format, settings }）と、設定オブジェクトそのものの両方を受け付ける。
+ * @throws 読み込めない・設定ファイルではない場合
+ */
+export const parseImportedSettings = (text: string): Settings => {
+    let data: unknown;
+    try {
+        data = JSON.parse(text);
+    } catch {
+        throw new Error('JSON として読み込めませんでした。');
+    }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        throw new Error('設定ファイルの形式が正しくありません。');
+    }
+    const record = data as Record<string, unknown>;
+    const body = record.format === EXPORT_FORMAT ? record.settings : record;
+    if (!body || typeof body !== 'object' || Array.isArray(body) || !SETTING_KEYS.some(key => key in body)) {
+        throw new Error('miteras ハックツールの設定ファイルではありません。');
+    }
+    return normalizeSettings(body);
+};
 
 export const loadSettings = async (): Promise<Settings> => {
     const stored = await chrome.storage.sync.get(SETTINGS_KEY);

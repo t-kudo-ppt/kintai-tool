@@ -1,6 +1,6 @@
 {
     "name": "miteras-tool",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "miteras ハックツール Chrome拡張機能",
     "private": true,
     "scripts": {
