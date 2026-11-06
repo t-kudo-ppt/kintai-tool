@@ -1,13 +1,12 @@
 {
     "name": "miteras-tool",
-    "version": "1.0.0",
-    "description": "Kintai未入力通知Chrome拡張機能",
+    "version": "2.0.0",
+    "description": "miteras ハックツール Chrome拡張機能",
+    "private": true,
     "scripts": {
-        "build": "npm run build:collector && npm run build:notifier && npm run copy:css",
-        "build:collector": "esbuild src/content/collector.ts --bundle --outfile=dist/collector.js --format=iife",
-        "build:notifier": "esbuild src/content/notifier.ts --bundle --outfile=dist/notifier.js --format=iife",
-        "copy:css": "copy src\\styles\\notification.css dist\\notification.css",
-        "watch": "npm run build -- --watch",
+        "build": "node build.mjs",
+        "watch": "node build.mjs --watch",
+        "typecheck": "tsc --noEmit",
         "clean": "rimraf dist"
     },
     "devDependencies": {

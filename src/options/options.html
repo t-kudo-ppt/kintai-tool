@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>miteras ハックツール 設定</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+    <h1>miteras ハックツール 設定</h1>
+
+    <form id="settings-form">
+        <fieldset>
+            <legend>機能の ON / OFF</legend>
+            <label><input type="checkbox" name="dialogLayout"> ① 日次詳細ダイアログの幅・列幅を調整</label>
+            <label><input type="checkbox" name="removeProjects"> ② 不要なプロジェクトを選択肢から除外</label>
+            <label><input type="checkbox" name="highlight"> ③ 勤務時間とプロジェクト時間の不一致行・出社ありの日を色付け</label>
+            <label><input type="checkbox" name="remarksAutocomplete"> ④ 備考のオートコンプリート</label>
+            <label><input type="checkbox" name="reloadClockTimes"> ⑤「出退勤時間再取得」ボタン</label>
+            <label><input type="checkbox" name="adjustWorktime"> ⑥「時間調整」ボタン</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>① ダイアログ</legend>
+            <label class="field">
+                ダイアログの幅
+                <input type="text" name="dialogWidth" placeholder="1400px">
+                <small>例: 1400px / 90vw / 95%</small>
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>② 除外するプロジェクト</legend>
+            <label class="field">
+                プロジェクト名の一部（1 行に 1 つ・部分一致）
+                <textarea name="excludeProjects" rows="4"></textarea>
+                <small>除外を解除した場合は、ページを再読み込みすると選択肢に戻ります。</small>
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>③ 色付け</legend>
+            <label class="field inline">
+                <input type="color" name="mismatchColor"> 勤務時間とプロジェクト時間が不一致の行
+            </label>
+            <label class="field inline">
+                <input type="color" name="officeColor"> 出社ありのセル
+            </label>
+            <label class="field">
+                色付けする出社状況（1 行に 1 つ・完全一致）
+                <textarea name="officeMarks" rows="3"></textarea>
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>④ 備考のオートコンプリート候補</legend>
+            <label class="field">
+                候補（1 行に 1 つ）
+                <textarea name="suggestions" rows="8"></textarea>
+            </label>
+        </fieldset>
+
+        <div class="actions">
+            <button type="submit" class="primary">保存</button>
+            <button type="button" id="reset">初期値に戻す</button>
+            <span id="status" role="status"></span>
+        </div>
+    </form>
+</main>
+<script src="options.js"></script>
+</body>
+</html>

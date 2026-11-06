@@ -1,27 +1,29 @@
 {
-  "name": "Kintai未入力通知",
-  "version": "1.0.0",
-  "description": "勤怠が3日以上未入力の場合に通知を表示するChrome拡張機能",
   "manifest_version": 3,
+  "name": "miteras ハックツール",
+  "version": "2.0.0",
+  "description": "勤怠システム miteras の就業状況画面を使いやすくする拡張機能（ダイアログ幅調整・プロジェクト除外・色付け・備考補完・出退勤時間再取得・時間調整）",
+  "minimum_chrome_version": "111",
   "permissions": [
     "storage"
   ],
-  "host_permissions": [
-    "https://kintai.miteras.jp/*"
-  ],
   "content_scripts": [
     {
-      "matches": ["https://kintai.miteras.jp/PXT_PTCS/work-condition*"],
-      "js": ["dist/collector.js"],
+      "matches": ["https://kintai.miteras.jp/*/work-condition*"],
+      "js": ["dist/page-bridge.js"],
+      "world": "MAIN",
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://kintai.miteras.jp/PXT_PTCS/cico*"],
-      "js": ["dist/notifier.js"],
-      "css": ["dist/notification.css"],
+      "matches": ["https://kintai.miteras.jp/*/work-condition*"],
+      "js": ["dist/content.js"],
       "run_at": "document_idle"
     }
   ],
+  "options_ui": {
+    "page": "dist/options.html",
+    "open_in_tab": true
+  },
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",

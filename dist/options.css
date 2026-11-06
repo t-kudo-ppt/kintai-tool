@@ -1,0 +1,96 @@
+:root {
+    color-scheme: light dark;
+    --accent: #2f6fde;
+    --border: #c9ccd1;
+    --muted: #6b7280;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", "Hiragino Sans", "Meiryo", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+h1 {
+    font-size: 18px;
+    margin: 0 0 16px;
+}
+
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin: 0 0 16px;
+    padding: 8px 16px 12px;
+}
+
+legend {
+    font-weight: 600;
+    padding: 0 4px;
+}
+
+fieldset > label {
+    display: block;
+    margin: 4px 0;
+}
+
+.field {
+    margin-top: 8px;
+}
+
+.field input[type="text"],
+.field textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 4px;
+    padding: 6px 8px;
+    font: inherit;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.field.inline input[type="color"] {
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+small {
+    color: var(--muted);
+}
+
+input:invalid {
+    border-color: #d93025;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 6px 16px;
+    font: inherit;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+}
+
+button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+#status {
+    color: var(--muted);
+}
