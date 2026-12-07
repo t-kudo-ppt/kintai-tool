@@ -51,7 +51,7 @@ Tampermonkey スクリプト「勤怠システム(miteras)ハックツールま�
 
 1. 消さない場所（例：`C:\tools\`）に zip を置き、お使いの解凍ツールで展開
 2. `chrome://extensions/` を開き、右上の「デベロッパーモード」を ON
-3. 「パッケージ化されていない拡張機能を読み込む」→ `manifest.json` が入っているフォルダを選択
+3. 「パッケージ化されていない拡張機能を読み込む」→ `kintai-tool-main` フォルダ（配下に `manifest.json` がある）を選択
    （解凍ツールによっては `kintai-tool-main\kintai-tool-main` と二重になり、内側に入っています）
 4. miteras の就業状況画面を開く（開いていた場合は再読み込み）
 
