@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "miteras ハックツール",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "勤怠システム miteras の就業状況画面を使いやすくする拡張機能（ダイアログ幅調整・プロジェクト除外・色付け・備考補完・出退勤時間再取得・時間調整）",
   "minimum_chrome_version": "111",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzbkh8iD8FGPh9usHRBS8MXylDDa4pHB8Sxc5AcDgm7xMurwlIOou5ufF4k8DCROAHGaPcWjB6bDPIkVPltG/62Wsz0/YLRXHdlhhrQgMaea0h9DvRf/dB/jAah7mKQj6A8In75gX0GC69UeY4ynaITAd1/sSfRpWeLbQX6eMuJNGmSVFFGOIwwGDcnaaSSASHmJ+oCQtQSe7P/17pPBS1PNWmoiMRA6HFCL5oJ65bqp9G41Kp+IP83yesTmGniJN7dMhq2TLNEqEH20Wub/xVatYxlxAdu0H9wLfoBsJX+h+w0mxw/N+k8dzbzX+yBheU051/HApCZ+CM3kMts93kwIDAQAB",
   "permissions": [
     "storage"
   ],

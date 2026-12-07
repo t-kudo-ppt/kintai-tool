@@ -15,3 +15,7 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Extension signing keys (never commit)
+*.pem
+*.crx

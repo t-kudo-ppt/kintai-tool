@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>miteras ハックツール 使い方</title>
+<style>
+:root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --text: #1f2328;
+    --muted: #5b636e;
+    --border: #d8dce2;
+    --accent: #2f6fde;
+    --accent-soft: #e8f0fd;
+    --warn-soft: #fff6db;
+    --warn-border: #e9c85a;
+    --code-bg: #eef1f5;
+    --mark-red: #e5484d;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #15181d;
+        --surface: #1d2127;
+        --text: #e6e8eb;
+        --muted: #a3abb6;
+        --border: #343a43;
+        --accent: #6ea2ff;
+        --accent-soft: #1e2b44;
+        --warn-soft: #3a3220;
+        --warn-border: #8a7330;
+        --code-bg: #2a2f37;
+        --shadow: none;
+    }
+}
+:root[data-theme="dark"] {
+    --bg: #15181d;
+    --surface: #1d2127;
+    --text: #e6e8eb;
+    --muted: #a3abb6;
+    --border: #343a43;
+    --accent: #6ea2ff;
+    --accent-soft: #1e2b44;
+    --warn-soft: #3a3220;
+    --warn-border: #8a7330;
+    --code-bg: #2a2f37;
+    --shadow: none;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", "Hiragino Sans", "Meiryo", sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+}
+.wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px 64px;
+}
+header.hero {
+    padding: 8px 0 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+}
+header.hero h1 {
+    font-size: 26px;
+    line-height: 1.4;
+    margin: 0 0 4px;
+}
+header.hero p { margin: 0; color: var(--muted); }
+
+h2 {
+    font-size: 20px;
+    margin: 48px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent);
+    scroll-margin-top: 16px;
+}
+h3 {
+    font-size: 17px;
+    margin: 32px 0 8px;
+    scroll-margin-top: 16px;
+}
+p, ul, ol { margin: 0 0 12px; }
+li { margin: 2px 0; }
+a { color: var(--accent); }
+code, kbd {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: .9em;
+    background: var(--code-bg);
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+kbd { border: 1px solid var(--border); }
+
+nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 20px;
+    box-shadow: var(--shadow);
+}
+nav.toc strong { display: block; margin-bottom: 4px; }
+nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 32px; }
+@media (max-width: 640px) { nav.toc ol { columns: 1; } }
+
+.num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 50%;
+    background: var(--mark-red);
+    color: #fff;
+    font-size: .85em;
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: .1em;
+    margin-right: 4px;
+}
+
+table.features {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+table.features th, table.features td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+table.features th { background: var(--code-bg); font-size: 14px; }
+table.features tr:last-child td { border-bottom: none; }
+table.features td:first-child { white-space: nowrap; font-weight: 600; }
+.table-scroll { overflow-x: auto; }
+
+figure {
+    margin: 16px 0 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+}
+figure .shot { overflow-x: auto; }
+figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: #fff;
+}
+figure img.wide { min-width: 720px; }
+figcaption {
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--muted);
+}
+
+.callout {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 12px 0 16px;
+}
+.callout.warn {
+    border-left-color: var(--warn-border);
+    background: var(--warn-soft);
+}
+.callout > :last-child { margin-bottom: 0; }
+
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 40px;
+    margin: 8px 0;
+}
+ol.steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 16px;
+}
+.flow span.step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 14px;
+}
+.flow span.arrow { color: var(--muted); }
+
+/* オートコンプリートのイメージ図（実際の画面ではありません） */
+.ac-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    align-items: flex-start;
+}
+.ac-box { width: 320px; max-width: 100%; }
+.ac-input {
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    padding: 6px 10px;
+    background: #fff;
+    color: #1f2328;
+    font-size: 14px;
+}
+.ac-input .caret {
+    display: inline-block;
+    width: 1px;
+    height: 1em;
+    background: #1f2328;
+    vertical-align: -2px;
+    animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ac-input .caret { animation: none; } }
+.ac-list {
+    margin-top: 2px;
+    border: 1px solid #b9bec6;
+    border-radius: 4px;
+    background: #fff;
+    color: #1f2328;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+    overflow: hidden;
+}
+.ac-list div { padding: 4px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ac-list div.hover { background: #e8f0fd; }
+.ac-list div.learned { border-left: 4px solid #3aa66a; padding-left: 6px; }
+.ac-legend { font-size: 13.5px; color: var(--muted); max-width: 420px; }
+.ac-legend .sw {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    vertical-align: -1px;
+    margin-right: 4px;
+}
+
+dl.faq dt { font-weight: 700; margin-top: 16px; }
+dl.faq dd { margin: 4px 0 0 0; padding-left: 1em; border-left: 3px solid var(--border); }
+
+footer {
+    margin-top: 56px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+    <h1>miteras ハックツール 使い方</h1>
+    <p>勤怠システム miteras の「就業状況」画面を使いやすくする Chrome 拡張機能です（バージョン 2.2.0）。</p>
+</header>
+
+<nav class="toc" aria-label="目次">
+    <strong>目次</strong>
+    <ol>
+        <li><a href="#features">できること</a></li>
+        <li><a href="#install">インストール</a></li>
+        <li><a href="#update">更新するとき</a></li>
+        <li><a href="#daily">毎日の工数入力の流れ（例）</a></li>
+        <li><a href="#f-list">一覧の色付け ③</a></li>
+        <li><a href="#f-dialog">日次ダイアログの機能 ①②④⑤⑥</a></li>
+        <li><a href="#options">設定（オプション画面）</a></li>
+        <li><a href="#share">設定のエクスポート・インポート</a></li>
+        <li><a href="#faq">困ったとき</a></li>
+    </ol>
+</nav>
+
+<!-- ================================================================ -->
+<h2 id="features">1. できること</h2>
+<p>就業状況の画面（URL の末尾が <code>/work-condition</code>）を開くと自動で動きます。どの機能もオプション画面で個別に ON/OFF できます。</p>
+<div class="table-scroll">
+<table class="features">
+    <thead><tr><th>#</th><th>機能</th><th>内容</th></tr></thead>
+    <tbody>
+        <tr><td><span class="num">1</span></td><td>ダイアログ幅の調整</td><td>日次詳細ダイアログを横に広げ、工数入力欄の列幅を見やすく整えます。</td></tr>
+        <tr><td><span class="num">2</span></td><td>プロジェクトの除外</td><td>プロジェクトの選択肢から、指定した文字を含むものを取り除きます（使わないプロジェクトを隠せます）。</td></tr>
+        <tr><td><span class="num">3</span></td><td>色付け</td><td>勤務時間と工数が合っていない日の行を<strong>黄色</strong>に、出社した日の出社状況セルを<strong>緑</strong>にします。</td></tr>
+        <tr><td><span class="num">4</span></td><td>備考の入力候補</td><td>備考欄に入力候補を出します。よく使う備考は自動で覚えて、同じ中カテゴリの行に候補として出します。</td></tr>
+        <tr><td><span class="num">5</span></td><td>出退勤時間再取得</td><td>ダイアログの勤務時間を、一覧に出ている出社・退社時刻で上書きし、実働時間を計算し直します。</td></tr>
+        <tr><td><span class="num">6</span></td><td>時間調整</td><td>ボタンを押したタスクの工数を「実働時間 − 他のタスクの工数合計」にします。余った時間を割り当てるタスクがあるときに使います。</td></tr>
+    </tbody>
+</table>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="install">2. インストール</h2>
+<p>配布された <code>kintai-tool-main.zip</code> から導入します。Chrome バージョン 111 以降が必要です。ビルド済みのファイルが入っているので、Node.js などの準備は不要です。</p>
+
+<div class="callout warn" id="tampermonkey">
+    <p><strong>Tampermonkey 版を使っていた方は、インストールの前に必ず無効にしてください。</strong></p>
+    <p>以前の Tampermonkey のスクリプト「勤怠システム(miteras)ハックツールまとめ」が動いたままだと、「時間調整」や「出退勤時間再取得」のボタンが 2 つずつ表示されるなど、機能が二重に動いてしまいます。</p>
+    <ol>
+        <li>Chrome のツールバーにある Tampermonkey のアイコンを押します（見当たらないときは、パズルの形をしたアイコンの中にあります）。</li>
+        <li>メニューの「ダッシュボード」を押します。</li>
+        <li>スクリプトの一覧から「勤怠システム(miteras)ハックツールまとめ」を探し、その行の左端にあるスイッチを押して OFF にします。</li>
+        <li>開いている miteras の画面を再読み込みします。</li>
+    </ol>
+    <p>スクリプトの中の備考候補（<code>SUGGESTIONS</code>）や除外するプロジェクト（<code>TARGET_TEXTS</code>）を自分用に書き換えていた場合は、その内容を控えておき、インストール後にオプション画面（<a href="#options">7章</a>）へ入力し直してください。拡張機能版が問題なく動くのを確かめたら、Tampermonkey のスクリプトは削除して構いません。</p>
+</div>
+
+<ol class="steps">
+    <li><strong>置き場所を決めます。</strong>Chrome は展開したフォルダをそのまま読み込み続けるので、あとで消したり、動かしたり、名前を変えたりしない場所にします。<br>
+        例：<code>C:\tools\</code> フォルダを作り、そこに <code>kintai-tool-main.zip</code> を置く。<br>
+        ※「ダウンロード」フォルダやデスクトップは、整理のときに消してしまいやすいので避けてください。</li>
+    <li>お使いの解凍ツールで <code>kintai-tool-main.zip</code> を、その場所に展開します。</li>
+    <li>展開してできたフォルダを開き、<code>manifest.json</code> というファイルが入っているフォルダを探します。<br>
+        解凍ツールによっては <code>kintai-tool-main\kintai-tool-main</code> のように<strong>同じ名前のフォルダが二重</strong>になり、<code>manifest.json</code> は内側のフォルダに入っています。</li>
+    <li>Chrome のアドレスバーに <code>chrome://extensions/</code> と入力して開きます。</li>
+    <li>右上の「デベロッパー モード」を ON にします。</li>
+    <li>左上の「パッケージ化されていない拡張機能を読み込む」を押し、手順 3 で見つけた <code>manifest.json</code> が入っているフォルダを選びます。<br>
+        一覧に「miteras ハックツール」が表示されれば成功です。</li>
+    <li>miteras の就業状況画面を開きます（開いていた場合は再読み込みします）。</li>
+</ol>
+<div class="callout">
+    <p>読み込むときに「マニフェスト ファイル」に関するエラーが出たら、選んだフォルダが一段外側です。もう一段内側の、<code>manifest.json</code> が見えるフォルダを選び直してください。</p>
+</div>
+<!-- ================================================================ -->
+<h2 id="update">3. 更新するとき</h2>
+<p>新しい <code>kintai-tool-main.zip</code> を受け取ったら、<strong>前回と同じフォルダに上書き</strong>して更新します。</p>
+<ol class="steps">
+    <li>新しい <code>kintai-tool-main.zip</code> を、前回と同じ場所（例：<code>C:\tools\</code>）に置きます。古い zip は置き換えて構いません。</li>
+    <li>お使いの解凍ツールで、前回と同じ場所（例：<code>C:\tools\kintai-tool-main</code>）に展開します。</li>
+    <li>同じ名前のファイルを上書きするか確認されたら、すべて上書きを選びます。</li>
+    <li><code>chrome://extensions/</code> で「miteras ハックツール」のカードにある再読み込みボタン（↻）を押します。バージョン番号が新しくなっていれば完了です。</li>
+    <li>開いている miteras の画面を再読み込みします。</li>
+</ol>
+<p>更新しても、設定と学習した備考はそのまま残ります。置き場所を変えたくなったときも、新しい場所に展開して「パッケージ化されていない拡張機能を読み込む」から読み込み直せば、同じ拡張機能として扱われ、設定は引き継がれます。</p>
+<div class="callout warn">
+    <p><strong>拡張機能の「削除」は押さないでください。</strong>削除すると、設定と学習した備考も一緒に消えます。</p>
+</div>
+<!-- ================================================================ -->
+<h2 id="daily">4. 毎日の工数入力の流れ（例）</h2>
+<p>前日と似たタスク構成の日は、次の流れで入力できます。</p>
+<div class="flow" role="list">
+    <span class="step" role="listitem">一覧で日付の「入力」を押す</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="step" role="listitem">「前日をコピー」</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="step" role="listitem">本日の作業を整理</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="step" role="listitem">余った時間を割り当てるタスクがあれば、その行で <span class="num">6</span>「時間調整」</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="step" role="listitem">差分が 0m か確認</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="step" role="listitem">「一時保存」または「承認申請」</span>
+</div>
+<ul>
+    <li>「前日をコピー」は miteras 本来の機能です。月曜日や祝日明けは、直前の勤務日の内容が入ります。</li>
+    <li><strong>本日の作業を整理</strong>：コピーした内容を、その日に実際に行った作業に合わせて直します。行っていないタスクは消し、新しく行った作業は追加して、各タスクの工数を実際の作業時間に合わせます。</li>
+    <li><span class="num">6</span>「時間調整」は、作業を整理したうえで、余った時間を割り当てるタスクがある場合だけ使います。</li>
+    <li>打刻と勤務時間がずれているときは、先に <span class="num">5</span>「出退勤時間再取得」で勤務時間を合わせてから、作業の整理に進みます。</li>
+    <li>入力し忘れや合わない日は、一覧の<strong>黄色</strong>で見つけられます（<a href="#f-list">5章</a>）。</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="f-list">5. 一覧の色付け <span class="num">3</span></h2>
+
+<h3>黄色：勤務時間と工数が合っていない日</h3>
+<p>一覧の「Σ（勤務合計）」が 00:00 以外で、「Σ<sup>PJ</sup>（プロジェクト工数合計）」と一致しない日は、行全体が黄色になります。工数の入れ忘れや、工数の合計違いにすぐ気付けます。</p>
+<figure>
+    <div class="shot"><img class="wide" src="images/list-mismatch.png" width="1537" height="361" alt="就業状況一覧。12月1日から4日の行が黄色になっている。右側の勤務合計には時間が入っているが、プロジェクト工数合計は空欄。"></div>
+    <figcaption>12/1〜4 は勤務時間（Σ）があるのに工数（Σ<sup>PJ</sup>）が入っていないので黄色になっています。このように「申請済」でも、工数が入っていなければ黄色になります。表の中央の列は省略しています。氏名・プロジェクト名などはサンプルに置き換えています。</figcaption>
+</figure>
+
+<h3>緑：出社した日</h3>
+<p>右端の出社状況が「出社往復」「出社片道」の日は、そのセルが緑になります。交通費の確認などに使えます。</p>
+<figure>
+    <div class="shot"><img class="wide" src="images/list-office.png" width="1537" height="361" alt="就業状況一覧。11月11日の出社状況セル「出社往復」が薄い緑になっている。"></div>
+    <figcaption>11/11 の「出社往復」が緑になっています。色付けする表示や色はオプション画面で変えられます。</figcaption>
+</figure>
+
+<!-- ================================================================ -->
+<h2 id="f-dialog">6. 日次ダイアログの機能</h2>
+<p>一覧の「入力」や申請状況のボタンを押して開く、日ごとの詳細ダイアログで使う機能です。</p>
+
+<h3><span class="num">1</span> ダイアログ幅の調整</h3>
+<p>ダイアログが横に広がり（初期値 1400px）、カテゴリ・工数・備考・ボタンの列幅が整います。特に操作は要りません。幅はオプション画面で変えられます（例：<code>90vw</code> にすると画面幅の 90%）。</p>
+
+<h3><span class="num">5</span> 出退勤時間再取得</h3>
+<figure>
+    <div class="shot"><img class="wide" src="images/dialog-top.png" width="1399" height="341" alt="日次ダイアログの上部。勤務時間の右に「出退勤時間再取得」ボタンが追加されている。"></div>
+    <figcaption>勤務時間の右に「出退勤時間再取得」ボタンが追加されます。</figcaption>
+</figure>
+<p>押すと、ダイアログの勤務の開始・終了時刻を、一覧に表示されているその日の出社・退社時刻で上書きし、休憩と実働時間を計算し直します。打刻をあとから直したときなど、ダイアログの勤務時間が古いままになっているときに使います。</p>
+<p>上書きされるのは画面上の値だけです。確定するには、いつもどおり「一時保存」や「承認申請」を押してください。</p>
+
+<h3><span class="num">6</span> 時間調整</h3>
+<figure>
+    <div class="shot"><img class="wide" src="images/dialog-tasks.png" width="1399" height="470" alt="日次ダイアログの工数欄。各タスク行の右端に「時間調整」ボタンがあり、備考欄が広くなっている。"></div>
+    <figcaption>各タスク行の右端に「時間調整」ボタン（<span class="num">6</span>）が追加されます。備考欄（<span class="num">4</span>）も広くなります。この写真は申請済みの日なので、入力欄とボタンがグレーになっています。</figcaption>
+</figure>
+<p>押した行の工数（分）を、<strong>実働時間 − 他のタスクの工数合計</strong> にします。例えば実働 733 分で、他のタスクが「目標設定 60 分」「夕会MTG 60 分」なら、押した行は 613 分になり、上部の「差分(勤怠-工数)」が 0m になります。</p>
+<div class="callout warn">
+    <p>工数は、実際に行った作業の時間を記録するものです。時間調整は、各タスクの工数を実際の作業に合わせて入れたうえで、<strong>余った時間を割り当てるタスクがある場合にだけ</strong>使ってください。差分を 0m にするためだけに、実際の作業と合わない行へ時間を寄せることは避けてください。</p>
+</div>
+<ul>
+    <li>申請済みの日など、工数欄が入力できない行ではボタンも押せません。</li>
+</ul>
+
+<h3><span class="num">4</span> 備考の入力候補</h3>
+<p>備考欄をクリックするか入力を始めると、候補が出ます。文字を入力すると、その文字を含む候補だけに絞り込まれます。</p>
+<figure>
+    <div class="ac-demo">
+        <div class="ac-box" aria-hidden="true">
+            <div class="ac-input"><span class="caret"></span></div>
+            <div class="ac-list">
+                <div>1on1</div>
+                <div>目標設定</div>
+                <div>部会</div>
+                <div>社員総会</div>
+                <div>グループ内施策</div>
+                <div class="learned hover">夕会MTG</div>
+                <div class="learned">週次定例</div>
+            </div>
+        </div>
+        <div class="ac-legend">
+            <p>候補は次の順に並びます。</p>
+            <p><span class="sw" style="background:#b9bec6"></span><strong>固定の候補</strong>：オプション画面で登録したもの。いつでも先頭に出ます。</p>
+            <p><span class="sw" style="background:#3aa66a"></span><strong>学習した候補</strong>：その行の中カテゴリで、よく使っている備考。固定の候補の後ろに出ます。</p>
+            <p>※ 実際の画面では、色の印は付きません。</p>
+        </div>
+    </div>
+    <figcaption>イメージ図です（実際の候補一覧は Chrome 標準の表示になります）。</figcaption>
+</figure>
+
+<p><strong>学習のしくみ</strong></p>
+<ul>
+    <li>「一時保存」「保存して閉じる」「承認申請」を押したときに、各タスクの<strong>中カテゴリ</strong>と<strong>備考</strong>を記録します。</li>
+    <li><strong>2 日以上</strong>使った備考だけが候補になります。同じ日に何度保存しても 1 日と数えるので、1 回きりの備考や打ち間違いは出ません。</li>
+    <li>候補は、同じ中カテゴリの行にだけ、カテゴリごとに<strong>最大 5 件</strong>出ます。</li>
+    <li><strong>30 日</strong>使わなかった備考は自動で消えます。</li>
+    <li>学習した内容はオプション画面で確認でき、不要なものは「候補から外す」で出なくできます（<a href="#options">7章</a>）。</li>
+</ul>
+<div class="callout">
+    <p>使い始めたばかりのときは、まだ学習した候補はありません。同じ備考を 2 日分保存すると、候補に出るようになります。</p>
+</div>
+
+<h3><span class="num">2</span> プロジェクトの除外</h3>
+<p>オプション画面の「除外するプロジェクト」に書いた文字を名前に含むプロジェクトが、プロジェクトの選択肢から消えます。もう使わないプロジェクトが多くて選びにくいときに使います。初期状態では何も除外しません。</p>
+
+<!-- ================================================================ -->
+<h2 id="options">7. 設定（オプション画面）</h2>
+<p>次のどちらかで開きます。</p>
+<ul>
+    <li><code>chrome://extensions/</code> で本拡張の「詳細」→「拡張機能のオプション」</li>
+    <li>ツールバーのパズルの形をしたアイコン（拡張機能）→ 本拡張の「︙」→「オプション」</li>
+</ul>
+<p>変更したら、「④ 備考のオートコンプリート候補」のすぐ下にある青い「保存」ボタンを押します（ページの一番下ではありません。保存せずに閉じると変更は消えます）。開いている miteras の画面にもすぐ反映されます（除外を解除したプロジェクトだけは、miteras の画面を再読み込みすると選択肢に戻ります）。「初期値に戻す」を押すと初期値が表示され、「保存」で確定します。</p>
+
+<figure>
+    <div class="shot"><img src="images/options-features.png" width="1134" height="721" alt="オプション画面の上部。機能ごとの ON/OFF のチェックボックスと、ダイアログの幅の入力欄。"></div>
+    <figcaption>機能ごとの ON/OFF と、ダイアログの幅。「保存した備考を中カテゴリごとに学習して候補に追加」は ④ を OFF にすると選べなくなります。</figcaption>
+</figure>
+
+<figure>
+    <div class="shot"><img src="images/options-colors.png" width="1118" height="941" alt="オプション画面の色付けと備考候補の設定。色の選択欄、色付けする出社状況、固定の候補の入力欄、保存ボタン。"></div>
+    <figcaption>色付けの色と対象、固定の備考候補。どちらも 1 行に 1 つずつ書きます。下の青いボタンが「保存」です。</figcaption>
+</figure>
+
+<h3>学習した備考</h3>
+<figure>
+    <div class="shot"><img src="images/options-learned.png" width="1134" height="859" alt="オプション画面の「学習した備考」。中カテゴリごとに備考、使った日数、最後に使った日、「候補から外す」ボタンが並ぶ。下に候補から外した備考と「戻す」ボタン、「学習データをすべて削除」ボタン。"></div>
+    <figcaption>サンプルデータを表示しています。中カテゴリごとに、候補に出ている備考と、使った日数・最後に使った日が並びます。</figcaption>
+</figure>
+<ul>
+    <li><strong>候補から外す</strong>：その備考は、以後は候補に出ず、学習もしません。</li>
+    <li><strong>戻す</strong>：「候補から外した備考」から元に戻します。</li>
+    <li><strong>学習データをすべて削除</strong>：学習した備考と、候補から外した備考をすべて消します。</li>
+</ul>
+<p>この欄の操作はすぐに反映されます（「保存」ボタンは不要です）。</p>
+
+<!-- ================================================================ -->
+<h2 id="share">8. 設定のエクスポート・インポート</h2>
+<figure>
+    <div class="shot"><img src="images/options-share.png" width="1134" height="265" alt="オプション画面の「設定のエクスポート・インポート」欄。エクスポートボタンとインポートボタン。"></div>
+</figure>
+<ul>
+    <li><strong>エクスポート</strong>：保存済みの設定を <code>miteras-tool-settings-年月日.json</code> というファイルでダウンロードします。</li>
+    <li><strong>インポート</strong>：そのファイルを選ぶと、確認のあと、現在の設定を上書きします。</li>
+</ul>
+<p>チームで固定の備考候補や除外するプロジェクトをそろえたいときに、1 人が作った設定ファイルを配って、各自がインポートする、という使い方ができます。</p>
+<div class="callout">
+    <p>ファイルに含まれるのは、機能の ON/OFF・ダイアログ幅・除外プロジェクト・色・固定の備考候補です。<strong>学習した備考は個人のデータなので含まれません。</strong></p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="faq">9. 困ったとき</h2>
+<dl class="faq">
+    <dt>「デベロッパー モード」を ON にできない</dt>
+    <dd>会社の設定（ポリシー）で、拡張機能の読み込みが制限されている可能性があります。情報システム部門などの管理者に確認してください。</dd>
+
+    <dt>「時間調整」や「出退勤時間再取得」のボタンが 2 つずつ表示される</dt>
+    <dd>Tampermonkey 版のスクリプトが動いたままです。<a href="#tampermonkey">2章の手順</a>で無効にして、miteras の画面を再読み込みしてください。</dd>
+
+    <dt>ボタンや色付けが出ない</dt>
+    <dd>miteras の画面を再読み込みしてください。拡張機能をインストール・更新した直後は、開いていた miteras の画面には反映されていません。オプション画面で該当の機能が OFF になっていないかも確認してください。</dd>
+
+    <dt>「時間調整」が押せない</dt>
+    <dd>申請済み・承認済みの日など、工数欄が入力できない行ではボタンも押せない状態になります。</dd>
+
+    <dt>出社した日なのに緑にならない</dt>
+    <dd>一覧の出社状況の表示が「出社往復」「出社片道」以外になっていないか確認してください。miteras の表示が変わった場合は、オプション画面の「色付けする出社状況」に、その表示をそのまま追加してください。</dd>
+
+    <dt>学習した候補が出ない</dt>
+    <dd>同じ中カテゴリで、同じ備考を 2 日以上保存すると出るようになります。中カテゴリが「--」（未選択）の行では学習せず、学習した候補も出ません（固定の候補は出ます）。オプション画面の「学習した備考」に出ているか確認してください。</dd>
+
+    <dt>別の PC で使いたい</dt>
+    <dd>別の PC にもインストールしたうえで、元の PC のオプション画面で設定を<a href="#share">エクスポート</a>し、新しい PC でインポートしてください。学習した備考は PC ごとに別々で、移すことはできません。</dd>
+
+    <dt>それでも動かないとき</dt>
+    <dd>miteras の画面で <kbd>F12</kbd> を押して「Console」を開き、<code>[miteras-tool]</code> で始まるメッセージが出ていないか確認して、その内容を管理者に伝えてください。miteras 側の画面が変わると、一部の機能が動かなくなることがあります。</dd>
+</dl>
+
+<footer>
+    <p>miteras ハックツール（非公式の Chrome 拡張機能）バージョン 2.2.0。画面写真の氏名・会社名・プロジェクト名などはサンプルに置き換えています。</p>
+</footer>
+
+</div>
+</body>
+</html>
